@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Pengeringan Kopi</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <section>
+          <div class="brand-area" aria-label="CORDY logo">
+            <img class="brand-lockup" src="cordy_word.svg" alt="CORDY">
+          </div>
+          <p class="eyebrow">Monitoring IoT</p>
+          <p class="subtitle">Berat, suhu, kelembapan, status kekeringan, dan status sistem dari ThingSpeak.</p>
+        </section>
+        <section class="connection-panel" aria-label="Status koneksi">
+          <div>
+            <span class="status-dot" id="connectionDot"></span>
+            <span id="connectionText">Belum terhubung</span>
+          </div>
+          <time id="lastUpdated">Belum ada data</time>
+        </section>
+      </header>
+
+      <section class="config-panel" aria-label="Konfigurasi ThingSpeak">
+        <label>
+          Channel ID
+          <input id="channelId" inputmode="numeric" autocomplete="off" placeholder="Contoh: 1234567">
+        </label>
+        <label>
+          Read API Key
+          <input id="readApiKey" autocomplete="off" placeholder="Kosongkan jika public">
+        </label>
+        <label>
+          Refresh Data
+          <select id="refreshInterval">
+            <option value="15000">15 detik</option>
+            <option value="30000" selected>30 detik</option>
+            <option value="60000">60 detik</option>
+          </select>
+        </label>
+        <button id="saveConfig" type="button">Simpan</button>
+      </section>
+
+      <section class="summary-grid" aria-label="Ringkasan data terbaru">
+        <article class="metric-card temperature">
+          <span class="metric-label">Suhu DHT22</span>
+          <strong><span id="temperatureValue">--</span><small>&deg;C</small></strong>
+          <span id="temperatureTrend" class="trend">Menunggu data</span>
+        </article>
+        <article class="metric-card humidity">
+          <span class="metric-label">Kelembapan DHT22</span>
+          <strong><span id="humidityValue">--</span><small>%</small></strong>
+          <span id="humidityTrend" class="trend">Menunggu data</span>
+        </article>
+        <article class="metric-card weight">
+          <span class="metric-label">Berat Loadcell</span>
+          <strong><span id="weightValue">--</span><small>g</small></strong>
+          <span id="weightTrend" class="trend">Menunggu data</span>
+        </article>
+        <article class="metric-card dryness" id="drynessCard">
+          <span class="metric-label">Tingkat Kekeringan</span>
+          <strong id="drynessValue" class="text-status">--</strong>
+          <span id="drynessDetail" class="trend">Menunggu data</span>
+        </article>
+        <article class="metric-card system">
+          <span class="metric-label">Status Sistem</span>
+          <strong id="systemValue" class="text-status">--</strong>
+          <span class="trend">Field 5 ThingSpeak</span>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Grafik Suhu</h2>
+              <p>Field 2 ThingSpeak</p>
+            </div>
+            <span class="unit-pill">&deg;C</span>
+          </div>
+          <canvas id="temperatureChart" height="260" aria-label="Grafik suhu realtime"></canvas>
+        </article>
+
+        <article class="chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Grafik Kelembapan</h2>
+              <p>Field 3 ThingSpeak</p>
+            </div>
+            <span class="unit-pill">%</span>
+          </div>
+          <canvas id="humidityChart" height="260" aria-label="Grafik kelembapan realtime"></canvas>
+        </article>
+
+        <article class="table-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Riwayat Terbaru</h2>
+              <p>10 pembacaan terakhir</p>
+            </div>
+            <button id="refreshNow" type="button" class="icon-button" title="Muat ulang data">↻</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Suhu</th>
+                  <th>Kelembapan</th>
+                  <th>Berat</th>
+                  <th>Kekeringan</th>
+                  <th>Sistem</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="dryness-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Indikator Kekeringan</h2>
+              <p>Field 4 ThingSpeak</p>
+            </div>
+          </div>
+          <div class="gauge" aria-hidden="true">
+            <div class="gauge-track">
+              <span id="gaugeFill"></span>
+            </div>
+            <div class="gauge-labels">
+              <span>Basah</span>
+              <span>Cukup</span>
+              <span>Siap</span>
+              <span>Terlalu</span>
+            </div>
+          </div>
+          <p id="drynessNote" class="dryness-note">Hubungkan ThingSpeak atau gunakan simulasi untuk melihat status.</p>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

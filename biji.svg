@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Biji kopi">
+	<g fill="none" fill-rule="evenodd">
+		<ellipse cx="100" cy="100" rx="72" ry="88" fill="#b47a42"/>
+		<ellipse cx="100" cy="100" rx="58" ry="78" fill="#d8b28d" opacity="0.96"/>
+		<path d="M100 24c-18 18-28 40-28 76s10 58 28 76c18-18 28-40 28-76S118 42 100 24Z" fill="none" stroke="#9a663d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+		<path d="M88 36c-11 18-16 37-16 64 0 27 5 46 16 64" fill="none" stroke="#7b4e2e" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+		<path d="M112 36c11 18 16 37 16 64 0 27-5 46-16 64" fill="none" stroke="#7b4e2e" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+	</g>
+</svg>
